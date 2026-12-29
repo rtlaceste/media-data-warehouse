@@ -4,15 +4,37 @@ sources:
   - name: raw_media
     tables:
       - name: google_ads_export
+      - name: meta_export
+      - name: trade_desk_export
+      - name: media_plan
 
 models:
   - name: stg_google_ads__daily
     description: One row per Google Ads campaign per day, using the latest export.
     columns:
       - name: campaign_day_id
-        data_tests:
-          - unique
-          - not_null
+        data_tests: [unique, not_null]
       - name: spend_usd
-        data_tests:
-          - not_null
+        data_tests: [not_null]
+
+  - name: stg_meta__daily
+    description: One row per Meta campaign per day, using the latest export.
+    columns:
+      - name: campaign_day_id
+        data_tests: [unique, not_null]
+      - name: spend_usd
+        data_tests: [not_null]
+
+  - name: stg_trade_desk__daily
+    description: One row per Trade Desk campaign per New York calendar day.
+    columns:
+      - name: campaign_day_id
+        data_tests: [unique, not_null]
+      - name: spend_usd
+        data_tests: [not_null]
+
+  - name: stg_media_plan
+    description: One row per version of each campaign's budget, with the dates it applied.
+    columns:
+      - name: plan_version_id
+        data_tests: [unique, not_null]
