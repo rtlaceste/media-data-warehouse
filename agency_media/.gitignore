@@ -1,0 +1,9 @@
+
+.venv/
+.env
+target/
+dbt_packages/
+logs/
+data/
+.user.yml
+__pycache__/

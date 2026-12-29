@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_media
+    tables:
+      - name: google_ads_export
+
+models:
+  - name: stg_google_ads__daily
+    description: One row per Google Ads campaign per day, using the latest export.
+    columns:
+      - name: campaign_day_id
+        data_tests:
+          - unique
+          - not_null
+      - name: spend_usd
+        data_tests:
+          - not_null
