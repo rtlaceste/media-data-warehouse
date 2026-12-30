@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_campaign
+    description: One row per campaign, with its client and current budget.
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+
+  - name: fct_media_delivery_daily
+    description: One row per campaign per day across all three ad platforms.
+    columns:
+      - name: campaign_day_id
+        data_tests: [unique, not_null]
+      - name: campaign_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_campaign')
+                field: campaign_id
+      - name: platform
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['google_ads', 'meta', 'trade_desk']
+  - name: fct_campaign_pacing
+    description: Spend to date against planned spend to date, per campaign per day.
+    columns:
+      - name: campaign_day_id
+        data_tests: [unique, not_null]
+      - name: pacing_ratio
+        description: Spend to date divided by planned spend to date. 1.0 is exactly on plan.
+        data_tests: [not_null]
